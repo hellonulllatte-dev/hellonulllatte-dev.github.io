@@ -167,7 +167,7 @@
     },
     {
       id: 'katsukatsu-cut', title: 'カツカツカット', image: 'images/katsukatsu-cut.png', imageAlt: 'カツカツカット',
-      description: { ja: '学祭まであと7日！ 映画研究会の仲間とMVを完成させよう。', en: 'Seven days until the school festival! Make a music video with your film club.' },
+      description: { ja: '学祭まであと7日！ 映画研究会の仲間とPVを完成させよう。', en: 'Only 7 days until the school festival! Finish the promotional video with your fellow film club members.' },
       flavors: ['digital-illustration', 'typography'],
       links: [{ provider: 'unityroom', href: 'https://unityroom.com/games/katsukatsu-cut', label: 'unityroom · PC ↗', platforms: ['PC'] },
               { provider: 'media-kit', href: 'media-kits/katsukatsu.zip', label: 'MEDIA KIT ↓', platforms: [] }],
