@@ -164,6 +164,13 @@
       flavors: ['pixel-illustration'],
       links: [{ provider: 'unityroom', href: 'https://unityroom.com/games/heart-question', label: 'unityroom ↗', platforms: [] }],
       releaseDate: '2026-11-13', displayOrder: 20
+    },
+    {
+      id: 'katsukatsu-cut', title: 'カツカツカット', image: 'images/katsukatsu-cut.png', imageAlt: 'カツカツカット',
+      description: { ja: '学祭まであと7日！ 映画研究会の仲間とMVを完成させよう。', en: 'Seven days until the school festival! Make a music video with your film club.' },
+      flavors: ['digital-illustration', 'typography'],
+      links: [{ provider: 'unityroom', href: 'https://unityroom.com/games/katsukatsu-cut', label: 'unityroom · PC ↗', platforms: ['PC'] }],
+      releaseDate: '2026-11-29', displayOrder: 21
     }
   ];
 
