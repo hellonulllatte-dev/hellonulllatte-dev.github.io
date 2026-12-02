@@ -172,6 +172,13 @@
       links: [{ provider: 'unityroom', href: 'https://unityroom.com/games/katsukatsu-cut', label: 'unityroom · PC ↗', platforms: ['PC'] },
               { provider: 'media-kit', href: 'media-kits/katsukatsu.zip', label: 'MEDIA KIT ↓', platforms: [] }],
       releaseDate: '2026-11-29', displayOrder: 21
+    },
+    {
+      id: 'stand-up', title: 'ステージに立とう！！', image: 'images/stand-up.webp', imageAlt: 'ステージに立とう！！',
+      description: { ja: 'ライブまであと2週間！ 茶道部の5人を、文字通り全員ステージに立たせよう。ガールズバンド×物理パズル！', en: 'Two weeks until the concert! Get all five tea club members on stage—literally. A girls’ band physics puzzle!' },
+      flavors: ['pixel'],
+      links: [{ provider: 'unityroom', href: 'https://unityroom.com/games/stand-up', label: 'unityroom ↗', platforms: [] }],
+      releaseDate: '2026-12-02', displayOrder: 22
     }
   ];
 
