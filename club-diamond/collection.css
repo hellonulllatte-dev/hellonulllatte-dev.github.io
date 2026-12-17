@@ -1,0 +1,106 @@
+/* Collection — the club's three-color design. */
+#collection .cd-collection-intro{max-width:760px;font-size:15px;line-height:2;margin:24px 0 44px}
+#collection .cd-subheading{font:400 clamp(24px,3.4vw,34px) 'Poiret One',sans-serif;letter-spacing:.12em;margin:0}
+#collection .cd-collection-sub{font-size:13px;margin:2px 0 20px}
+.cd-exhibit-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(210px,1fr);gap:24px;align-items:start}
+.cd-exhibit-main{background:var(--dark);border:1px solid var(--gold);min-width:0}
+.cd-viewer-stage{position:relative;aspect-ratio:4/3;background:var(--dark);display:grid;place-items:center;min-width:0;overflow:hidden}
+.cd-viewer-stage iframe{display:block;border:0;width:100%;height:100%;position:absolute;inset:0;background:var(--dark)}
+#cd-viewer-cover{display:grid;place-items:center;text-align:center;padding:24px;gap:12px;max-width:360px;z-index:1;background:var(--dark)}
+.cd-viewer-mark{font:400 56px 'Poiret One',sans-serif;line-height:1}
+#cd-viewer-status{font-size:13px;margin:0;line-height:1.8}
+#collection [hidden]{display:none!important}
+.cd-collection-btn{font:400 14px 'Noto Serif JP',serif;color:var(--gold);background:var(--dark);border:1px solid var(--gold);padding:9px 16px;cursor:pointer;border-radius:0}
+.cd-collection-btn:hover,.cd-collection-btn[aria-pressed=true]{color:var(--dark);background:var(--gold)}
+.cd-collection-btn:disabled{cursor:wait}
+.cd-exhibit-caption{border-top:1px solid var(--gold);padding:24px clamp(16px,3vw,30px)}
+.cd-exhibit-caption>h4,.cd-painting-caption h4{font:400 clamp(23px,3vw,32px) 'Poiret One',sans-serif;letter-spacing:.08em;line-height:1.3;margin:9px 0 5px}
+.cd-exhibit-caption>span,.cd-work-code{font:400 12px 'Poiret One',sans-serif;letter-spacing:.1em}
+#cd-work-ja,.cd-painting-ja{font-size:14px;margin:0 0 16px}
+#cd-work-desc,.cd-painting-caption>p:last-child{font-size:14px;line-height:1.95;margin:0}
+#cd-exhibit-status{font-size:12px;margin:12px 0 0}#cd-exhibit-status:empty{display:none}
+#cd-mirror-controls{display:flex;gap:8px;margin-top:18px}#cd-mirror-controls button{font:400 17px 'Poiret One',sans-serif;letter-spacing:.12em}
+.cd-work-list{background:var(--dark);padding:18px;min-width:0;border:1px solid var(--gold)}
+.cd-work-group+ .cd-work-group{margin-top:22px}.cd-work-group h4{font-size:13px;letter-spacing:.12em;border-bottom:1px solid var(--gold);padding:0 0 7px;margin:0 0 8px}
+.cd-work-button{width:100%;display:grid;grid-template-columns:1fr;gap:2px;text-align:left;background:var(--dark);color:var(--gold);border:1px solid transparent;padding:8px 9px;cursor:pointer;border-radius:0}
+.cd-work-button:hover{border-color:var(--gold)}.cd-work-button[aria-pressed=true]{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.cd-work-name{font:400 19px 'Poiret One',sans-serif;letter-spacing:.05em;line-height:1.2}.cd-work-jp{font:400 12px 'Noto Serif JP',serif}
+#collection>.cd-rule{margin:48px 0 34px}
+.cd-paintings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cd-painting{background:var(--dark);min-width:0;border:1px solid var(--gold)}
+.cd-painting-open{width:100%;display:block;padding:16px 16px 10px;background:var(--dark);color:var(--gold);border:0;cursor:zoom-in;text-align:right}
+.cd-painting-open img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;margin:auto}.cd-enlarge{font-size:12px;display:inline-block;margin:10px 0 0}
+.cd-painting-caption{border-top:1px solid var(--gold);padding:18px 20px 24px}
+#cd-art-dialog{background:var(--dark);color:var(--gold);border:1px solid var(--gold);padding:20px;width:min(960px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+#cd-art-dialog::backdrop{background:var(--dark);opacity:.9}.cd-art-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+#cd-art-title{font:400 25px 'Poiret One',sans-serif;letter-spacing:.08em;margin:0}#cd-art-close{border:1px solid var(--gold);background:var(--dark);color:var(--gold);font:24px serif;cursor:pointer;width:44px;height:44px;flex:none}
+#cd-art-full{display:block;width:100%;max-height:calc(100dvh - 155px);object-fit:contain}#cd-art-ja{font-size:14px;text-align:center;margin:12px 0 0}
+@media(max-width:760px){.cd-exhibit-layout{grid-template-columns:1fr;gap:16px}.cd-work-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:12px}.cd-work-group+ .cd-work-group{margin-top:0}.cd-paintings-grid{gap:14px}.cd-painting-caption{padding:14px}.cd-painting-open{padding:10px}.cd-work-name{font-size:17px}}
+@media(max-width:520px){.cd-paintings-grid{grid-template-columns:1fr}.cd-viewer-stage{min-height:230px}#cd-viewer-cover{padding:14px;gap:7px}.cd-viewer-mark{font-size:40px}.cd-work-list{gap:9px}.cd-work-button{padding:8px 5px}.cd-work-name{font-size:15px}.cd-work-group h4{font-size:11px}}
+
+/* v6 */
+.cd-lounge-stage{position:relative;aspect-ratio:16/9;min-height:240px;background:var(--dark);display:grid;place-items:center;overflow:hidden}
+.cd-lounge-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--dark)}
+.cd-lounge-stage .cd-lounge-placeholder{background:var(--dark);min-height:0;display:grid;place-items:center;gap:12px;padding:18px;text-align:center}
+.cd-lounge-placeholder p{margin:0;font-size:14px}#lounge [hidden],.cd-runtime-bar[hidden]{display:none!important}
+.cd-runtime-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 12px;background:var(--dark);border-top:1px solid var(--gold);font-size:11px;line-height:1.6}
+.cd-runtime-bar>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.cd-runtime-bar a{font-size:12px}.cd-runtime-bar button{font-size:12px;padding:6px 10px;min-height:40px}
+.cd-work-list{max-height:clamp(420px,70vh,760px);overflow:auto;scrollbar-color:var(--gold) var(--dark)}
+.cd-exhibit-layout{grid-template-columns:minmax(0,2fr) minmax(225px,1fr);gap:20px}
+@media(max-width:760px){.cd-exhibit-layout{grid-template-columns:1fr;gap:16px}.cd-work-list{max-height:320px;overflow:auto}.cd-work-button{min-height:54px}.cd-lounge-stage{min-height:200px}.cd-runtime-bar>div{width:100%;justify-content:space-between}}
+@media(max-width:520px){.cd-viewer-stage{min-height:230px}.cd-work-list{max-height:295px}.cd-lounge-stage{min-height:190px}.cd-lounge-placeholder .cd-viewer-mark{font-size:34px}}
+
+/* v7 — compact exhibition desk: artwork, label and catalogue in one view. */
+.cd-exhibit-layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch;gap:18px}
+.cd-exhibit-main{display:flex;flex-direction:column;align-self:start}
+.cd-viewer-stage{width:100%;aspect-ratio:4/3;max-height:min(50vh,430px);min-height:0}
+.cd-viewer-stage iframe{width:min(100%,66.6667vh,573.33px);left:50%;transform:translateX(-50%)}
+.cd-exhibit-side{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--dark);border:1px solid var(--gold)}
+.cd-exhibit-caption{border:0;padding:14px 18px;flex:none}
+.cd-exhibit-caption>h4{font-size:clamp(22px,2.3vw,28px);margin:4px 0 2px}
+#cd-work-ja{font-size:13px;margin:0 0 8px}
+#cd-work-desc{font-size:13px;line-height:1.8}
+#cd-mirror-controls{margin-top:10px}#cd-mirror-controls button{padding:5px 14px;font-size:15px;min-height:34px}
+.cd-work-list{flex:1 1 0;min-height:130px;max-height:none;border:0;border-top:1px solid var(--gold);padding:12px 16px;scrollbar-width:thin;scrollbar-color:var(--gold) var(--dark);overscroll-behavior:contain}
+.cd-work-group+.cd-work-group{margin-top:13px}.cd-work-group h4{margin-bottom:4px;padding-bottom:4px;font-size:12px}
+.cd-work-button{padding:5px 7px;gap:1px}.cd-work-name{font-size:17px}.cd-work-code{font-size:11px}.cd-work-jp{font-size:12px}
+.cd-work-list::-webkit-scrollbar{width:5px}.cd-work-list::-webkit-scrollbar-track{background:var(--dark)}.cd-work-list::-webkit-scrollbar-thumb{background:var(--gold)}.cd-work-list::-webkit-scrollbar-button{display:none}
+#cd-runtime-dialog{background:var(--dark);color:var(--gold);border:1px solid var(--gold);border-radius:0;width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:24px 26px 28px;text-align:center;box-shadow:inset 0 0 0 5px var(--dark),inset 0 0 0 6px var(--gold)}
+#cd-runtime-dialog::backdrop{background:var(--dark);opacity:.82}
+#cd-runtime-dialog[open]{animation:cd-appear .25s ease both}
+#cd-runtime-dialog h2{font-size:25px;letter-spacing:.13em}.cd-confirm-mark{font-size:34px;line-height:1.2}
+#cd-runtime-message{font-size:15px;margin:10px 0}.cd-confirm-note{font-size:12px;line-height:1.8;margin:8px 0 22px}
+.cd-confirm-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.cd-confirm-actions button{min-height:44px}.cd-confirm-actions #cd-runtime-accept{background:var(--gold);color:var(--dark)}
+@media(min-width:761px){.cd-exhibit-side{max-height:calc(min(50vh,430px) + 65px)}.cd-exhibit-main .cd-runtime-bar{padding:6px 10px;gap:6px}.cd-exhibit-main .cd-runtime-bar button{min-height:36px}}
+@media(max-width:760px){.cd-exhibit-layout{grid-template-columns:1fr;gap:12px}.cd-viewer-stage{max-height:390px;min-height:0}.cd-viewer-stage iframe{width:min(100%,520px)}.cd-exhibit-side{max-height:none}.cd-work-list{flex:auto;max-height:280px;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cd-work-group+.cd-work-group{margin-top:0}.cd-work-button{min-height:48px}.cd-exhibit-caption{padding:14px 16px}}
+@media(max-width:520px){.cd-viewer-stage{max-height:none;min-height:0}.cd-work-name{font-size:15px}.cd-viewer-mark{font-size:30px}#cd-viewer-cover{padding:8px;gap:4px}#cd-viewer-status{font-size:12px}.cd-work-list{padding:10px;max-height:250px}.cd-confirm-actions button{padding:8px 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#cd-runtime-dialog[open]{animation:none}}
+
+/* v12 — single exhibition panel and horizontal catalogue. */
+#collection .cd-exhibit-layout{grid-template-columns:minmax(0,613px) minmax(0,1fr);gap:0;align-items:start;background:var(--dark);border:1px solid var(--gold);min-width:0}
+#collection .cd-exhibit-main{border:0;min-width:0;width:100%;max-width:613px;align-self:start}
+#collection .cd-viewer-stage{width:100%;aspect-ratio:4/3;max-height:none;min-height:0}
+#collection .cd-viewer-stage iframe{width:100%;height:100%;left:0;transform:none}
+#collection .cd-exhibit-caption{align-self:stretch;padding:clamp(20px,3vw,34px);border:0;border-left:1px solid var(--green);min-width:0}
+#collection .cd-exhibit-caption>h4{font-size:clamp(23px,2.7vw,32px);margin:8px 0 4px}
+#collection #cd-work-ja{margin:0 0 16px}
+#collection #cd-work-desc{font-size:14px;line-height:1.95}
+#collection .cd-exhibit-main .cd-runtime-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+#collection .cd-exhibit-main .cd-runtime-bar>div{width:auto;margin-left:0}
+#collection .cd-work-picker{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:8px;margin-top:16px;min-width:0}
+#collection .cd-work-list{display:flex;flex:none;gap:10px;padding:4px 3px 10px;min-width:0;min-height:0;max-height:none;border:0;background:var(--green);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--gold) var(--green);overscroll-behavior-x:contain;overscroll-behavior-y:auto;scroll-snap-type:x proximity;scroll-padding-inline:3px;-webkit-overflow-scrolling:touch}
+#collection .cd-work-list::-webkit-scrollbar{height:5px;width:auto}
+#collection .cd-work-list::-webkit-scrollbar-track{background:var(--green)}
+#collection .cd-work-button{flex:0 0 156px;width:156px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:0 0 9px;border:1px solid var(--dark);text-align:left;scroll-snap-align:start;background:var(--dark);color:var(--gold);min-height:0}
+#collection .cd-work-button img{display:block;width:100%;height:auto;aspect-ratio:1.58;object-fit:contain;background:var(--dark);margin-bottom:4px}
+#collection .cd-work-button span{padding-inline:8px;max-width:100%;overflow-wrap:anywhere}
+#collection .cd-work-name{font-size:16px;line-height:1.25;letter-spacing:.035em}
+#collection .cd-work-code{font-size:11px}
+#collection .cd-work-jp{font-size:11px;line-height:1.4}
+#collection .cd-work-button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:var(--dark)}
+#collection .cd-work-button:hover{border-color:var(--gold)}
+#collection .cd-work-button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#collection .cd-work-arrow{width:36px;height:48px;display:grid;place-items:center;background:var(--dark);color:var(--gold);border:1px solid var(--gold);border-radius:0;font:32px/1 'Poiret One',sans-serif;cursor:pointer;padding:0}
+#collection .cd-work-arrow:disabled{color:var(--gold);background:var(--green);border-color:var(--green);cursor:default}
+@media(max-width:760px){#collection .cd-exhibit-layout{grid-template-columns:minmax(0,1fr)}#collection .cd-exhibit-main{max-width:none}#collection .cd-exhibit-caption{border-left:0;border-top:1px solid var(--green);padding:18px 16px}#collection .cd-viewer-stage{max-height:390px}#collection .cd-viewer-stage iframe{width:100%;left:0;transform:none}#collection .cd-work-picker{grid-template-columns:28px minmax(0,1fr) 28px;gap:5px}#collection .cd-work-arrow{width:28px;height:44px}#collection .cd-work-button{flex-basis:132px;width:132px}#collection .cd-work-name{font-size:15px}}
+@media(max-width:520px){#collection .cd-viewer-stage{max-height:none}}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 600 380">
+  <title>CLUB DIAMOND — geometric wordmark</title>
+  <g fill="#EBD2A2" fill-rule="evenodd" transform="translate(37 33)">
+    <!-- CLUB: individually drawn outlines -->
+    <g transform="translate(167 0)">
+      <path d="M22 12H18C17 5 14 3 11 3C6 3 5 9 5 20V51C5 63 6 68 11 68C15 68 17 64 18 58H22C21 67 17 71 11 71C3 71 0 64 0 51V20C0 7 3 0 11 0C17 0 21 4 22 12Z"/>
+      <path transform="translate(58 0)" d="M0 0H6V67H17V71H0Z"/>
+      <path transform="translate(110 0)" d="M0 0H5V56C5 65 7 68 12 68C17 68 19 65 19 56V0H23V56C23 66 19 71 12 71C4 71 0 66 0 56Z"/>
+      <path transform="translate(169 0)" d="M0 0H8C18 0 23 7 23 18C23 27 19 32 14 34C21 37 25 43 25 53C25 65 19 71 8 71H0ZM6 3V32H8C14 32 17 27 17 18C17 9 14 3 8 3ZM6 36V68H8C16 68 19 63 19 53C19 42 16 36 8 36Z"/>
+    </g>
+    <!-- DIAMOND: no text, fonts, or embedded raster assets -->
+    <g transform="translate(0 92)">
+      <!-- D -->
+      <path id="letter-d1" d="M0 0H9C39 0 57 37 57 117C57 197 39 234 9 234H0ZM13 5V229C35 225 44 190 44 117C44 44 35 9 13 5Z"/>
+      <!-- I -->
+      <path id="letter-i" d="M79 0H92V234H79Z"/>
+      <!-- A: low crossbar, tapered asymmetric strokes -->
+      <path id="letter-a" transform="translate(115 0)" d="M0 234L29 0H32L61 234H47L25 45L5 234Z"/>
+      <path transform="translate(115 0)" d="M8 190H48V194H8Z"/>
+      <!-- M -->
+      <path id="letter-m" transform="translate(198 0)" d="M0 0H10L35 112L57 0H68V234H55V27L34 160H29L5 28V234H0Z"/>
+      <!-- O: an elongated open diamond, flush with the cap height -->
+      <path id="letter-o" transform="translate(282 0)" d="M48 0L96 117L48 234L0 117ZM48 17L8 117L48 217L88 117Z"/>
+      <!-- N -->
+      <path id="letter-n" transform="translate(393 0)" d="M0 0H6L44 184V0H49V234H44L5 48V234H0Z"/>
+      <!-- D -->
+      <path id="letter-d2" transform="translate(469 0)" d="M0 0H9C39 0 57 37 57 117C57 197 39 234 9 234H0ZM13 5V229C35 225 44 190 44 117C44 44 35 9 13 5Z"/>
+    </g>
+  </g>
+</svg>
