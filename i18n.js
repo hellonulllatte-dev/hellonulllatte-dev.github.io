@@ -213,6 +213,8 @@
   add('ダウンロードありがとう！', 'Thanks for downloading!'); add('ダウンロードありがとう！', 'Thanks for downloading!'); add('GIF出力でエラーが起きました。', 'An error occurred while exporting the GIF.');
   add('今の音をダウンロード', 'Download the current sound');
   add('MUG SE MAKERを開く', 'Open MUG SE MAKER'); add('カラフルなドット絵のマグカップが並ぶ MUG SE MAKER', 'MUG SE MAKER with colorful pixel-art mugs');
+  add('DITHER LABを開く', 'Open DITHER LAB');
+  add('限られた色彩で、新たな表現を。画像をディザ加工して、PNGで保存できます。', 'A new expression in a limited palette. Dither images and save them as PNG files.');
   add('NEXT MARK GALLERYを開く', 'Open NEXT MARK GALLERY'); add('POPOPO GRIDを開く', 'Open POPOPO GRID');
   add('小さな遊びを、少しずつ追加していきます。', 'More small toys will be added over time.');
 

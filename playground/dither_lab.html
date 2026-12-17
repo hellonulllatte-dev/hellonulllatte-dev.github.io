@@ -1,0 +1,111 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DITHER LAB | NULLLATTE</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&amp;family=Poiret+One&amp;display=swap" rel="stylesheet"><style>*{box-sizing:border-box} :root{--ink:#201923;--wine:#88465a;--paper:#f1dfc2;--line:#b99a83;--muted:#d1b5ad}body{margin:0;background:var(--ink);color:var(--paper);font:15px system-ui,sans-serif}main{max-width:1240px;margin:auto;padding:28px 30px 40px}header{text-align:center;padding:20px 0 28px;border-block:1px solid var(--line);position:relative;margin-bottom:24px}header:before,header:after{content:'◆';position:absolute;top:-12px;background:var(--ink);padding:0 12px;left:50%;transform:translateX(-50%);color:var(--line)}header:after{top:auto;bottom:-12px}h1{font:clamp(34px,6vw,65px)/1 Georgia,serif;letter-spacing:.14em;margin:12px 0}small,.eyebrow{color:var(--muted);letter-spacing:.16em;font-size:11px}header p{margin:8px 0 0;font-size:12px;letter-spacing:.12em}.deco{width:180px;height:25px;margin:0 auto;display:block}.workspace{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}.panel,fieldset{border:1px solid var(--line);padding:18px;margin:0;position:relative;background:#291f2a;min-width:0}.panel:before,.panel:after{content:'';position:absolute;width:10px;height:10px;pointer-events:none;border-color:var(--paper);border-style:solid}.panel:before{top:4px;left:4px;border-width:1px 0 0 1px}.panel:after{bottom:4px;right:4px;border-width:0 1px 1px 0}h2,legend{font:16px Georgia,serif;letter-spacing:.14em;margin:0 0 14px}legend{padding:0 8px}button,select,input{font:inherit}button,select,.filebutton{background:#332630;color:var(--paper);border:1px solid var(--line);padding:10px 12px;cursor:pointer;letter-spacing:.06em;font-size:12px;border-radius:0}button:hover:not(:disabled),.filebutton:hover{background:var(--wine)}button:disabled{opacity:.38;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,.filebutton:focus-within{outline:2px solid var(--paper);outline-offset:3px}select{width:100%;margin-bottom:10px}label{display:block;margin:12px 0 4px;font-size:12px;letter-spacing:.08em}output{float:right;font-variant-numeric:tabular-nums}input[type=range]{width:100%;appearance:none;background:transparent;height:25px;cursor:pointer;margin:5px 0}input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line)}input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;transform:rotate(45deg);background:var(--paper);border:1px solid var(--wine);margin-top:-5px}input[type=range]::-moz-range-track{height:2px;background:var(--line)}input[type=range]::-moz-range-thumb{width:12px;height:12px;transform:rotate(45deg);border-radius:0;background:var(--paper)}input[type=color]{display:block;width:100%;height:44px;border:0;padding:0;background:none;cursor:pointer}.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.swatches label{text-align:center;font-size:10px}.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.view{min-width:0}.view small{display:block;margin-bottom:10px}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:repeating-conic-gradient(#4b414a 0% 25%,#342d36 0% 50%) 0 0/16px 16px;border:1px solid var(--line)}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar button{flex:1}.export{width:100%;margin-top:16px;background:var(--paper);color:var(--ink);font-weight:bold;padding:14px}.export:hover:not(:disabled){color:var(--paper)}#status{min-height:1.5em;overflow-wrap:anywhere;font-size:12px;color:var(--muted)}#drop{border:1px dashed var(--line);padding:12px;text-align:center;margin-bottom:20px}#drop.drag{background:var(--wine)}.filebutton{display:block;margin:0 0 8px}.filebutton input{position:absolute;width:1px;height:1px;opacity:0}.hint{font-size:11px;color:var(--muted);line-height:1.6}.rule{border:0;border-top:1px solid #705563;margin:18px 0}.footer{text-align:center;margin-top:25px;line-height:1.8}@media(max-width:850px){.workspace{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}@media(max-width:540px){main{padding:20px 12px}.views,.controls{grid-template-columns:1fr}.panel{padding:14px}h1{letter-spacing:.09em}}/* CLUB DIAMOND shared typography */
+:root {
+  --cd-font-display: "Poiret One", Georgia, serif;
+  --cd-font-ui: "Poiret One", "Noto Serif JP", "Yu Mincho", serif;
+  --cd-font-editorial: "Noto Serif JP", Georgia, serif;
+}
+body { font-family: var(--cd-font-ui); }
+h1 { font-family: var(--cd-font-display); font-weight: 400; }
+h2, legend { font-family: var(--cd-font-ui); font-weight: 400; }
+button, select, input, .filebutton { font-family: var(--cd-font-ui); }
+button, select, .filebutton { font-size: 13px; font-weight: 400; }
+label, output { font-variant-numeric: tabular-nums; }
+.hint { font-size: 12px; }
+button, select, .filebutton, label, small, output { font-size: 14px; }
+.filebutton, .hint { font-family: var(--cd-font-editorial); }
+.back-link { display:inline-block; color:var(--paper); font-size:14px; text-decoration:none; margin-bottom:18px; letter-spacing:.08em; }
+.back-link:hover { text-decoration:underline; }
+.back-link:focus-visible { outline:2px solid var(--paper); outline-offset:4px; }
+</style><main><a class="back-link" href="../playground.html">← PLAYGROUND</a><header><small>NULLLATTE · PLAYGROUND / PRINT WORKSHOP</small><h1>DITHER LAB</h1><svg class="deco" viewBox="0 0 180 25" aria-hidden="true"><path d="M0 12.5H65L78 3H102L115 12.5H180 M18 19H62L78 6 M162 19H118L102 6 M18 6H62L78 19 M162 6H118L102 19" fill="none" stroke="#b99a83"/><path d="M90 1L101 12.5 90 24 79 12.5Z" fill="#f1dfc2"/></svg><p>CLUB DIAMOND / 3-TONE PRINT</p></header>
+<div class="workspace"><aside class="panel"><h2>01 / IMPORT</h2><div id="drop"><label class="filebutton">画像を選択<input id="file" type="file" accept="image/*"></label><span class="hint">または画像をここへドロップ</span></div><div class="bar"><button id="sample">TEST IMAGE</button><button id="restoreImage" disabled>BACK TO IMAGE</button></div><hr class="rule"><h2>02 / PALETTE</h2><select id="preset" aria-label="パレット"></select><div class="swatches"><label>INK<input id="ink" type="color"></label><label>MIDDLE<input id="middle" type="color"></label><label>PAPER<input id="paper" type="color"></label></div><hr class="rule"><h2>03 / PRINT</h2><div class="controls"><div><label>GRAIN <output id="grainV"></output><input id="grain" type="range" min=".25" max="8" step=".05" value="1.5"></label></div><div><label>EXPOSURE <output id="exposureV"></output><input id="exposure" type="range" min="-2" max="2" step=".01" value="0"></label></div><div><label>PRINT DITHER <output id="strengthV"></output><input id="strength" type="range" min="0" max=".5" step=".01" value=".25"></label></div></div><div class="bar"><button id="restorePreset">RESET</button></div><button class="export" id="save">♦ EXPORT PNG</button></aside>
+<section class="panel"><h2>04 / PRINT PROOF</h2><div class="views"><div class="view"><small>ORIGINAL / 原画</small><canvas id="source"></canvas></div><div class="view"><small>PROCESSED / 加工後</small><canvas id="result"></canvas></div></div><p id="status" role="status"></p><p class="hint">画像はブラウザ内で処理されます。透過PNG対応。</p></section></div><div class="footer"><small>◆ &nbsp; DITHER LAB / NULLLATTE &nbsp; ◆</small></div>
+<script>
+"use strict";
+const presets=[{"name": "CLUB DIAMOND / VELVET ROUGE", "colors": ["#201923", "#88465a", "#f1dfc2"]}, {"name": "ANTIQUE GOLD", "colors": ["#201923", "#786044", "#c6ab78"]}, {"name": "MONOCHROME", "colors": ["#000000", "#808080", "#ffffff"]}];
+const $=id=>document.getElementById(id);
+const src=$('source'), out=$('result'), ctx=src.getContext('2d',{willReadFrequently:true});
+const gl=out.getContext('webgl',{alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:true,antialias:false});
+const status=t=>$('status').textContent=t;
+const vert=`attribute vec2 position; void main(){gl_Position=vec4(position,0.,1.);}`;
+const frag=`precision highp float;
+uniform sampler2D imageTex;
+uniform vec2 resolution;
+uniform float grain, exposure, print_dither_strength;
+uniform vec3 ink,middle,paper;
+float bayer(vec2 p){
+ vec2 a=mod(floor(p),2.0); vec2 b=mod(floor(p/2.0),2.0);
+ return (4.0*(2.0*mod(a.x+a.y,2.0)+a.y)+2.0*mod(b.x+b.y,2.0)+b.y+0.5)/16.0;
+}
+float lum(vec3 c){return dot(c,vec3(0.299,0.587,0.114));}
+void main(){
+ // Godot SCREEN_UV starts at top left; WebGL framebuffer starts at bottom left.
+ vec2 xy=vec2(gl_FragCoord.x,resolution.y-gl_FragCoord.y);
+ vec2 p=floor(xy/grain);
+ vec2 uv=(p+0.5)*grain/resolution;
+ vec4 src=texture2D(imageTex,uv);
+ float l=clamp(lum(src.rgb)+exposure,0.0,1.0);
+ float d=bayer(p);
+ float v=floor(clamp(l+(0.5-d)*print_dither_strength,0.0,0.999)*3.0)/2.0;
+ vec3 tone=v<0.25?ink:(v<0.75?middle:paper);
+ // Image-tool adaptation: preserve per-pixel alpha, rather than Godot's opaque output.
+ float alpha=texture2D(imageTex,xy/resolution).a;
+ gl_FragColor=vec4(tone,alpha);
+}`;
+let program,tex,ready=false,loadSerial=0,lastImage=null,lastPreset=0,showingSample=false;
+function compile(type,code){const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+function init(){
+ if(!gl)throw Error('WebGL が利用できません。');
+ program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vert));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,frag));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+ for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);
+ for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ gl.uniform1i(gl.getUniformLocation(program,'imageTex'),0);
+}
+const loc=n=>gl.getUniformLocation(program,n);
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+function render(){
+ for(const id of ['grain','exposure','strength'])$(id+'V').value=Number($(id).value).toFixed(2);
+ if(!ready)return;
+ gl.viewport(0,0,out.width,out.height);gl.uniform2f(loc('resolution'),out.width,out.height);
+ for(const [id,n] of [['grain','grain'],['exposure','exposure'],['strength','print_dither_strength']])gl.uniform1f(loc(n),Number($(id).value));
+ for(const id of ['ink','middle','paper'])gl.uniform3fv(loc(id),rgb($(id).value));
+ gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+}
+function upload(){
+ out.width=src.width;out.height=src.height;
+ gl.bindTexture(gl.TEXTURE_2D,tex);
+ // Explicit RGBA bytes, top-down. No implicit texture color-space conversion.
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,src.width,src.height,0,gl.RGBA,gl.UNSIGNED_BYTE,ctx.getImageData(0,0,src.width,src.height).data);
+ const e=gl.getError();if(e!==gl.NO_ERROR)throw Error('WebGL texture error '+e);
+ ready=true;render();$('save').disabled=false;status(`${src.width} × ${src.height} px / WebGL / PNG alpha`);
+}
+function palette(i){const p=presets[i];if(!p)return;['ink','middle','paper'].forEach((id,j)=>$(id).value=p.colors[j]);render();}
+function restorePreset(){$('preset').value=String(lastPreset);$('grain').value=1.5;$('exposure').value=0;$('strength').value=.25;palette(lastPreset);}
+function reset(){lastPreset=0;$('preset').value='0';$('grain').value=1.5;$('exposure').value=0;$('strength').value=.25;palette(0);}
+function imageButtons(){$('restoreImage').disabled=!lastImage||!showingSample;$('sample').disabled=showingSample;}
+function restoreImage(){if(!lastImage)return;++loadSerial;src.width=lastImage.width;src.height=lastImage.height;ctx.putImageData(lastImage,0,0);upload();showingSample=false;imageButtons();}
+function sample(){++loadSerial;src.width=768;src.height=432;ctx.clearRect(0,0,768,432);
+ const g=ctx.createLinearGradient(0,0,768,0);g.addColorStop(0,'#000');g.addColorStop(1,'#fff');ctx.fillStyle=g;ctx.fillRect(0,0,768,220);
+ for(let i=0;i<16;i++){let v=Math.round(i*255/15);ctx.fillStyle=`rgb(${v},${v},${v})`;ctx.fillRect(i*48,220,48,70);}
+ const g2=ctx.createLinearGradient(0,0,768,0);['#001eff','#ff0080','#ffbc00','#00dc90','#fff'].forEach((c,i)=>g2.addColorStop(i/4,c));ctx.fillStyle=g2;ctx.fillRect(0,290,768,65);
+ ctx.fillStyle='#888';ctx.beginPath();ctx.arc(384,393,35,0,Math.PI*2);ctx.fill();upload();showingSample=true;imageButtons();}
+async function load(file){if(!file)return;const token=++loadSerial;const url=URL.createObjectURL(file);
+ try{const img=new Image();img.src=url;await img.decode();if(token!==loadSerial)return;
+ const w=img.naturalWidth,h=img.naturalHeight,max=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_VIEWPORT_DIMS)[0],gl.getParameter(gl.MAX_VIEWPORT_DIMS)[1],4096);
+ if(w>max||h>max||w*h>16000000)throw Error(`画像が大きすぎます。最大 ${max}px / 1600万画素以内。`);
+ src.width=w;src.height=h;ctx.clearRect(0,0,w,h);ctx.drawImage(img,0,0);upload();lastImage=ctx.getImageData(0,0,w,h);showingSample=false;imageButtons();
+ }catch(e){if(token===loadSerial)status('読み込み失敗: '+e.message);}finally{URL.revokeObjectURL(url);}}
+try{init();presets.forEach((p,i)=>$('preset').add(new Option(p.name,i)));$('preset').add(new Option('CUSTOM','custom'));
+ $('preset').onchange=()=>{if($('preset').value==='custom')return;lastPreset=Number($('preset').value);restorePreset();};
+ for(const id of ['grain','exposure','strength'])$(id).oninput=render;
+ for(const id of ['ink','middle','paper'])$(id).oninput=()=>{$('preset').value='custom';render();};
+ $('restorePreset').onclick=restorePreset;$('sample').onclick=sample;$('restoreImage').onclick=restoreImage;$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';load(f);};
+ $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag');};$('drop').ondragleave=()=>$('drop').classList.remove('drag');
+ $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');load(e.dataTransfer.files[0]);};
+ $('save').onclick=()=>{render();out.toBlob(b=>{if(!b){status('PNG export failed');return;}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='diamond-dither.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);},'image/png');};
+ out.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;$('save').disabled=true;status('WebGL context lost. ページを再読み込みしてください。');});
+ reset();sample();
+}catch(e){status(e.message);$('save').disabled=true;}
+</script></main></html>
