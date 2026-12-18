@@ -29,3 +29,12 @@
 .cd-members.cd-arrival{animation:none}
 @media(max-width:600px){.cd-members{--cd-header-height:72px}.cd-members header{display:grid;grid-template-columns:1fr;grid-template-rows:28px 43px;gap:0;padding:0 10px;justify-items:center}.cd-members header>a{min-height:28px;font-size:14px}.cd-members nav{width:100%;justify-content:center;gap:clamp(8px,3vw,18px);font-size:clamp(11px,3.3vw,14px);letter-spacing:.05em}.cd-members nav .cd-exit{padding-left:8px}.cd-members section{padding-block:28px 38px}.cd-hero{padding-inline:20px}.cd-members h2{letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){.cd-members header,.cd-members .cd-arrival-curtain{transition:none}}
+
+/* WEB-01–03: accessible entrance and compact screens */
+.cd-entrance-row .cd-entry:focus-visible{outline:2px solid #45684B;outline-offset:6px}
+#cd-reception input[aria-invalid=true]{border-color:#e8a69a}
+#cd-reception .cd-close{min-width:44px;min-height:44px}
+#cd-reception .cd-action{min-height:44px}
+#cd-reception .cd-message{overflow-wrap:anywhere}
+@media(max-width:600px){#cd-reception{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:30px 22px 20px}#cd-reception .cd-logo{width:min(160px,65%)}#cd-reception input{font-size:20px}.cd-members section{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){.cd-entrance-row .cd-entry{transition:none}.cd-entrance-row .cd-entry:hover{transform:none}#cd-reception.cd-leaving{transition:none}}
