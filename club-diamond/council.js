@@ -6,8 +6,19 @@
   const form = $('cd-council-form'), input = $('cd-council-input');
   const submit = $('cd-council-submit'), refresh = $('cd-council-refresh');
   const list = $('cd-council-list'), status = $('cd-council-status'), quota = $('cd-council-quota');
+  const hintList=$('cd-council-hint-list'), hintStatus=$('cd-council-hint-status');
+  const hintChoices=['none','subtle','progressive','detailed'];
   const strings = {
     ja: {
+      hintAgenda:'入会試験への助言の公開',
+      hintIntro:'入会希望者に向けたヒントの公開方針について、会員諸氏のご意見をお聞かせください。',
+      hintNote:'本議案には、遊戯設備とは別に一票を投じられます。投票先は変更・取り消しできます。',
+      hintFooter:'評議結果を踏まえ、助言の公開内容を倶楽部運営が決定いたします。',
+      hintCandidates:'ヒント公開方針', hintUnavailable:'現在、この議案はご利用いただけません。',
+      hintNone:'現行の試験を維持する', hintNoneDesc:'ヒントは公開しない。',
+      hintSubtle:'最小限の手がかり', hintSubtleDesc:'観察すべき対象や考え方の方向性だけを伝える。',
+      hintProgressive:'段階的なヒント', hintProgressiveDesc:'必要に応じて、ヒントを一段ずつ開示する。',
+      hintDetailed:'具体的な攻略助言', hintDetailedDesc:'希望者が自分で開ける形式で、解き方まで案内する。',
       subtitle:'会員評議会', agenda:'新規遊戯設備の導入',
       intro:'ダーツ、神経衰弱に続く、新たな遊戯設備を募集いたします。会員諸氏のご希望をお聞かせください。',
       label:'希望する遊戯設備', placeholder:'例：ビリヤード', submit:'提案する',
@@ -26,6 +37,15 @@
       own:'あなたの提案', selected:'投票済み', votes:n=>`${n}票`
     },
     en: {
+      hintAgenda:'Guidance for the Admission Examination',
+      hintIntro:'We invite members to share their views on whether, and how, guidance should be made available to prospective members.',
+      hintNote:'This motion has a separate vote from recreational facilities. You may change or withdraw your vote.',
+      hintFooter:'The Club will decide what guidance to publish after considering the results.',
+      hintCandidates:'Hint publication policy', hintUnavailable:'This motion is currently unavailable.',
+      hintNone:'Keep the examination unchanged', hintNoneDesc:'Do not publish any hints.',
+      hintSubtle:'Subtle clues only', hintSubtleDesc:'Point applicants towards useful observations or ways of thinking.',
+      hintProgressive:'Progressive hints', hintProgressiveDesc:'Let applicants reveal hints one step at a time, as needed.',
+      hintDetailed:'Detailed guidance', hintDetailedDesc:'Offer an opt-in guide explaining how to solve the puzzles.',
       subtitle:'Members’ Council', agenda:'New Recreational Facilities',
       intro:'We invite members to propose new pastimes to join darts and the memory game. What would you like to see at our Club?',
       label:'Proposed pastime', placeholder:'e.g. Billiards', submit:'Submit proposal',
@@ -47,7 +67,7 @@
   const getLang = () => document.documentElement.lang==='en'?'en':'ja';
   const tr=(key,...args)=>{const v=strings[getLang()][key];return typeof v==='function'?v(...args):v};
   let client=null, state=null, pending=false, visible=false, message='waiting', fingerprint='';
-  let sessionUser=null, renderedLang=null;
+  let sessionUser=null, renderedLang=null, hintMessage=null, hintFingerprint='';
   const el=(tag,cls,value)=>{
     const n=document.createElement(tag);
     if(cls)n.className=cls;
@@ -59,11 +79,12 @@
     submit.disabled=!state || pending || state.remaining<=0;
     refresh.disabled=!client || pending;
     list.querySelectorAll('button').forEach(b=>b.disabled=pending || !state);
+    hintList.querySelectorAll('button').forEach(b=>b.disabled=pending || !state?.hints);
   }
   function render(){
     renderedLang=getLang();
     root.querySelectorAll('[data-council-text]').forEach(n=>{
-      if(n!==status)n.textContent=tr(n.dataset.councilText);
+      if(n!==status && n!==hintStatus)n.textContent=tr(n.dataset.councilText);
     });
     input.placeholder=tr('placeholder');
     list.setAttribute('aria-label',tr('candidates'));
@@ -72,7 +93,7 @@
     if((!msg || msg==='updated') && state && !state.proposals.length)msg='empty';
     status.textContent=msg?tr(msg):'';
     list.hidden=!state || !state.proposals.length;
-    const fp=JSON.stringify([getLang(),state]);
+    const fp=JSON.stringify([getLang(),state?.proposals,state?.voted_id]);
     if(fp!==fingerprint){
       const focused=list.contains(document.activeElement)?document.activeElement.dataset.proposal:null;
       const nodes=(state?.proposals||[]).map(p=>{
@@ -101,13 +122,55 @@
         if(b)b.focus({preventScroll:true});
       }
     }
+    renderHints();
     controls();
+  }
+  function renderHints(){
+    const hints=state?.hints;
+    const hintLabels={none:'hintNone',subtle:'hintSubtle',progressive:'hintProgressive',detailed:'hintDetailed'};
+    hintList.setAttribute('aria-label',tr('hintCandidates'));
+    const msg=!state?(message||'waiting'):!hints?'hintUnavailable':hintMessage;
+    hintStatus.textContent=msg?tr(msg):'';
+    hintList.hidden=false;
+    const fp=JSON.stringify([getLang(),hints]);
+    if(fp===hintFingerprint)return;
+    const focused=hintList.contains(document.activeElement)?document.activeElement.dataset.hint:null;
+    const nodes=hintChoices.map(choice=>{
+      const key=hintLabels[choice], chosen=hints?.choice===choice;
+      const item=el('li','cd-council-item'+(chosen?' is-selected':''));
+      const body=el('div');
+      body.append(el('p','cd-council-item-title',tr(key)));
+      body.append(el('p','cd-council-item-desc',tr(key+'Desc')));
+      const meta=el('p','cd-council-item-meta');
+      meta.append(el('span','',hints?tr('votes',hints.counts[choice]):'—'));
+      if(chosen)meta.append(el('span','',tr('selected')));
+      body.append(meta);
+      const btn=el('button','cd-collection-btn',tr(chosen?'unvote':'vote'));
+      btn.type='button';
+      btn.dataset.hint=choice;
+      btn.setAttribute('aria-pressed',String(chosen));
+      btn.setAttribute('aria-label',tr(chosen?'unvote':'vote')+' — '+tr(key));
+      btn.addEventListener('click',()=>hintVote(chosen?null:choice));
+      item.append(body,btn);
+      return item;
+    });
+    hintList.replaceChildren(...nodes);
+    hintFingerprint=fp;
+    if(focused){
+      const b=[...hintList.querySelectorAll('button')].find(x=>x.dataset.hint===focused);
+      if(b)b.focus({preventScroll:true});
+    }
   }
   function accept(data){
     if(!data || !Array.isArray(data.proposals) || !Number.isInteger(data.remaining) ||
         data.remaining<0 || data.remaining>3 ||
         data.proposals.some(p=>typeof p.id!=='string'||typeof p.name!=='string'||!Number.isInteger(p.votes)||p.votes<0))throw Error('Invalid council response');
-    state=data;
+    const h=data.hints;
+    const validHints=h && h.counts &&
+      (h.choice===null || hintChoices.includes(h.choice)) &&
+      hintChoices.every(k=>Number.isInteger(h.counts[k]) && h.counts[k]>=0);
+    // If the older SQL is still deployed, the facilities ballot remains usable.
+    state={...data,hints:validHints?h:null};
   }
   function errorKey(error){
     const msg=error?.message||'';
@@ -118,7 +181,7 @@
     if(msg.includes('CD_COUNCIL_MEMBER'))return 'membership';
     return 'error';
   }
-  async function request(name,args,after=null,{silent=false,clearInput=false}={}){
+  async function request(name,args,after=null,{silent=false,clearInput=false,hint=false}={}){
     if(!client||pending)return false;
     pending=true;
     controls();
@@ -131,10 +194,15 @@
       accept(data);
       if(clearInput && input.value.trim().replace(/\s+/gu,' ')===args.p_name)input.value='';
       // Preserve submission/error feedback while silently refreshing the list.
-      if(!silent || message==='loading' || message==='waiting')message=after;
+      if(hint)hintMessage=after;
+      else if(!silent || message==='loading' || message==='waiting')message=after;
       return true;
     }catch(error){
-      if(activeUser===sessionUser && (!silent || !state)){message=errorKey(error);}
+      if(activeUser===sessionUser && (!silent || !state)){
+        const key=errorKey(error);
+        if(hint)hintMessage=key==='invalid'?'hintUnavailable':key;
+        else message=key;
+      }
       return false;
     }finally{pending=false;render();if(activeUser!==sessionUser)load();}
   }
@@ -142,6 +210,10 @@
   function vote(id){
     if(!state||pending)return;
     request('cd_council_vote',{p_proposal_id:id},id===null?'withdrawn':'voted');
+  }
+  function hintVote(choice){
+    if(!state?.hints||pending)return;
+    request('cd_council_hint_vote',{p_choice:choice},choice===null?'withdrawn':'voted',{hint:true});
   }
   form.addEventListener('submit',e=>{
     e.preventDefault();
@@ -155,7 +227,7 @@
     const session=window.cdRegistrySession;
     if(!session?.client || !session.userId)return;
     if(sessionUser===session.userId && client===session.client)return;
-    client=session.client;sessionUser=session.userId;state=null;message='loading';
+    client=session.client;sessionUser=session.userId;state=null;message='loading';hintMessage=null;
     render();load();
   }
   window.addEventListener('cd-registry-ready',connect);

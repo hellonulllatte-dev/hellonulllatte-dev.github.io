@@ -17,9 +17,9 @@
 #council button:disabled,#council input:disabled{opacity:.5;cursor:not-allowed}
 #council .cd-council-note{font-size:12px;line-height:1.8;margin:8px 0;overflow-wrap:anywhere}
 #council .cd-council-list-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #EBD2A2;padding-top:20px}
-#council #cd-council-status{font-size:13px;min-height:1.6em;margin:10px 0}
-#council #cd-council-list{list-style:none;margin:16px 0 24px;padding:0;display:grid;gap:8px}
-#council #cd-council-list[hidden]{display:none}
+#council :is(#cd-council-status,#cd-council-hint-status){font-size:13px;min-height:1.6em;margin:10px 0}
+#council :is(#cd-council-list,#cd-council-hint-list){list-style:none;margin:16px 0 24px;padding:0;display:grid;gap:8px}
+#council :is(#cd-council-list,#cd-council-hint-list)[hidden]{display:none}
 #council .cd-council-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#1C251F;border:1px solid #45684B;padding:12px}
 #council .cd-council-item.is-selected{background:#45684B;border-color:#EBD2A2}
 #council .cd-council-item-title{margin:0;font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -42,3 +42,6 @@
   #council .cd-council-item{grid-template-columns:1fr}
   #council .cd-council-item button{justify-self:stretch}
 }
+
+#council .cd-council-hints{margin-top:22px}
+#council .cd-council-item-desc{margin:3px 0 6px;font-size:13px;line-height:1.75}
