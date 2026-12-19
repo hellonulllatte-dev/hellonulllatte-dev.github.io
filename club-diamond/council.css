@@ -1,0 +1,44 @@
+/* THE COUNCIL — CLUB DIAMOND original palette */
+.cd-members #council{background:#45684B;color:#EBD2A2}
+#council .cd-council-panel{border:1px solid #EBD2A2;background:#1C251F;padding:clamp(16px,4vw,34px);max-width:850px;margin:0 auto}
+#council .cd-council-heading{display:flex;align-items:center;gap:12px;border-bottom:1px solid #EBD2A2;padding:0 0 12px}
+#council .cd-council-heading span{font-size:26px}
+#council h3,#council h4{margin:0;font-weight:500;line-height:1.5}
+#council h3{font-size:clamp(18px,3vw,25px)}
+#council h4{font-size:clamp(15px,2.4vw,20px)}
+#council .cd-council-intro{font-size:14px;margin:18px 0 24px}
+#council #cd-council-form{margin:0 0 28px}
+#council label{display:block;font-size:14px;margin:0 0 7px}
+#council .cd-council-form-row{display:flex;gap:10px;align-items:stretch}
+#council input{flex:1;min-width:0;width:100%;border:1px solid #EBD2A2;background:#1C251F;color:#EBD2A2;padding:10px 12px;font:inherit;font-size:16px;border-radius:0}
+#council input::placeholder{color:#EBD2A2;opacity:.65}
+#council :is(input,button):focus-visible{outline:2px solid #EBD2A2;outline-offset:3px}
+#council .cd-collection-btn{min-height:44px;white-space:normal;text-align:center;font-family:inherit;letter-spacing:.03em;flex-shrink:0}
+#council button:disabled,#council input:disabled{opacity:.5;cursor:not-allowed}
+#council .cd-council-note{font-size:12px;line-height:1.8;margin:8px 0;overflow-wrap:anywhere}
+#council .cd-council-list-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #EBD2A2;padding-top:20px}
+#council #cd-council-status{font-size:13px;min-height:1.6em;margin:10px 0}
+#council #cd-council-list{list-style:none;margin:16px 0 24px;padding:0;display:grid;gap:8px}
+#council #cd-council-list[hidden]{display:none}
+#council .cd-council-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#1C251F;border:1px solid #45684B;padding:12px}
+#council .cd-council-item.is-selected{background:#45684B;border-color:#EBD2A2}
+#council .cd-council-item-title{margin:0;font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}
+#council .cd-council-item-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;margin:3px 0 0;font-variant-numeric:tabular-nums}
+#council .cd-council-item button[aria-pressed="true"]{background:#EBD2A2;color:#1C251F}
+#council .cd-council-footer{border-top:1px solid #45684B;padding-top:14px;margin-top:18px}
+@media(max-width:900px){
+  .cd-members{--cd-header-height:72px}
+  .cd-members header{display:grid;grid-template-columns:1fr auto;grid-template-rows:28px 43px;gap:0;padding:0 10px;align-items:center}
+  .cd-members header>a{grid-column:1;grid-row:1;justify-self:start;min-height:28px;font-size:14px}
+  .cd-members .cd-lang{grid-column:2;grid-row:1;justify-self:end;font-size:11px}
+  .cd-members header nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:clamp(5px,1.8vw,15px);font-size:clamp(9px,2.7vw,13px);letter-spacing:0;flex-wrap:nowrap}
+  .cd-members header nav a{white-space:nowrap}
+  .cd-members header nav .cd-exit{padding-left:5px}
+}
+@media(max-width:440px){
+  #council .cd-council-form-row{flex-wrap:wrap}
+  #council .cd-council-form-row input{flex-basis:100%}
+  #council .cd-council-form-row button{width:100%}
+  #council .cd-council-item{grid-template-columns:1fr}
+  #council .cd-council-item button{justify-self:stretch}
+}
