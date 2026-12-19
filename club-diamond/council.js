@@ -7,13 +7,22 @@
   const submit = $('cd-council-submit'), refresh = $('cd-council-refresh');
   const list = $('cd-council-list'), status = $('cd-council-status'), quota = $('cd-council-quota');
   const hintList=$('cd-council-hint-list'), hintStatus=$('cd-council-hint-status');
+  const tablist=$('cd-council-tabs');
+  const tabs=[$('cd-council-tab-agenda'),$('cd-council-tab-minutes')];
+  const panels=[$('cd-council-agenda'),$('cd-council-minutes')];
+  let activeTab=0;
   const hintChoices=['none','subtle','progressive','detailed'];
   const strings = {
     ja: {
+      tabLabel:'評議会の閲覧項目', agendaTab:'審議中の議案', minutesTab:'議事録',
+      record001Title:'入会希望者への手引き', record001Status:'◇ 反映済み',
+      record001Body:'会員様からのご意見を受け、入会希望者への手引きを公開いたしました。解答そのものではなく、最小限の助言をご用意しております。',
+      record001Thanks:'貴重なご意見に感謝申し上げます。',
+      record001Link:'入会希望者への手引きを見る ↗', recordSignature:'CLUB DIAMOND 運営部',
       hintAgenda:'入会試験への助言の公開',
       hintIntro:'入会希望者に向けたヒントの公開方針について、会員諸氏のご意見をお聞かせください。',
       hintNote:'本議案には、遊戯設備とは別に一票を投じられます。投票先は変更・取り消しできます。',
-      hintFooter:'評議結果を踏まえ、助言の公開内容を倶楽部運営が決定いたします。',
+      hintFooter:'会員様のご意見を受け、最小限の助言を公開いたしました。今後の公開方針についても、引き続きご意見をお寄せいただけます。',
       hintCandidates:'ヒント公開方針', hintUnavailable:'現在、この議案はご利用いただけません。',
       hintNone:'現行の試験を維持する', hintNoneDesc:'ヒントは公開しない。',
       hintSubtle:'最小限の手がかり', hintSubtleDesc:'観察すべき対象や考え方の方向性だけを伝える。',
@@ -37,10 +46,15 @@
       own:'あなたの提案', selected:'投票済み', votes:n=>`${n}票`
     },
     en: {
+      tabLabel:'Council sections', agendaTab:'AGENDA', minutesTab:'MINUTES',
+      record001Title:'Guidance for the Admission Examination', record001Status:'◇ IMPLEMENTED',
+      record001Body:'In response to feedback from our members, we have published a guide to the admission examination. It offers subtle clues rather than the solutions themselves.',
+      record001Thanks:'We sincerely thank our members for their valuable feedback.',
+      record001Link:'View the admission guidance ↗', recordSignature:'CLUB DIAMOND Administration',
       hintAgenda:'Guidance for the Admission Examination',
       hintIntro:'We invite members to share their views on whether, and how, guidance should be made available to prospective members.',
       hintNote:'This motion has a separate vote from recreational facilities. You may change or withdraw your vote.',
-      hintFooter:'The Club will decide what guidance to publish after considering the results.',
+      hintFooter:'Following members’ feedback, we have published subtle clues. We welcome further views on our guidance policy.',
       hintCandidates:'Hint publication policy', hintUnavailable:'This motion is currently unavailable.',
       hintNone:'Keep the examination unchanged', hintNoneDesc:'Do not publish any hints.',
       hintSubtle:'Subtle clues only', hintSubtleDesc:'Point applicants towards useful observations or ways of thinking.',
@@ -83,6 +97,7 @@
   }
   function render(){
     renderedLang=getLang();
+    tablist.setAttribute('aria-label',tr('tabLabel'));
     root.querySelectorAll('[data-council-text]').forEach(n=>{
       if(n!==status && n!==hintStatus)n.textContent=tr(n.dataset.councilText);
     });
@@ -223,6 +238,30 @@
     request('cd_council_propose',{p_name:name},'added',{clearInput:true});
   });
   refresh.addEventListener('click',()=>load(true));
+  function selectTab(index,moveFocus=false){
+    const changed=activeTab!==index;
+    activeTab=index;
+    tabs.forEach((tab,i)=>{
+      tab.setAttribute('aria-selected',String(i===index));
+      tab.tabIndex=i===index?0:-1;
+      panels[i].hidden=i!==index;
+    });
+    if(moveFocus)tabs[index].focus({preventScroll:true});
+    if(changed&&index===0&&client&&!pending)load();
+  }
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>selectTab(i));
+    tab.addEventListener('keydown',e=>{
+      let next;
+      switch(e.key){
+        case 'ArrowLeft':case 'ArrowRight': next=(1-i);break;
+        case 'Home':next=0;break;
+        case 'End':next=1;break;
+        default:return;
+      }
+      e.preventDefault();selectTab(next,true);
+    });
+  });
   function connect(){
     const session=window.cdRegistrySession;
     if(!session?.client || !session.userId)return;
@@ -235,6 +274,6 @@
   if('IntersectionObserver' in window){
     new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);},{threshold:0}).observe(root);
   } else visible=true;
-  setInterval(()=>{if(visible&&!document.hidden&&state&&!pending)load();},20000);
+  setInterval(()=>{if(activeTab===0&&visible&&!document.hidden&&state&&!pending)load();},20000);
   render();connect();
 })();
