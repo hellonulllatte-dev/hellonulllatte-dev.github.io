@@ -195,6 +195,16 @@
       flavors: ['digital-illustration'],
       links: [{ provider: 'unityroom', href: 'https://unityroom.com/games/galactic-press', label: 'unityroom ↗', platforms: [] }],
       releaseDate: '2026-12-10', displayOrder: 24
+    },
+    {
+      id: 'club-diamond', title: 'CLUB DIAMOND', image: 'images/club-diamond.png', imageAlt: 'CLUB DIAMOND',
+      description: { ja: '当倶楽部への入会に、特別な知識は必要ありません。必要なのは、好奇心、遊び心、そしてひらめきだけ。', en: 'No special knowledge is required to join our club. All you need is curiosity, playfulness, and ingenuity.' },
+      flavors: ['3d'],
+      links: [
+        // Add the confirmed unityroom link here before publishing.
+        { provider: 'youtube', href: 'https://youtu.be/oog5Vf5dx50', label: 'TRAILER ↗', platforms: [] },
+        { provider: 'media-kit', href: 'media-kits/club-diamond.zip', label: 'MEDIA KIT ↓', platforms: [] }
+      ], releaseDate: '2026-12-20', displayOrder: 25
     }
   ];
 
