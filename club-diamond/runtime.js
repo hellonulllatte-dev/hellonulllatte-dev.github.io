@@ -20,6 +20,6 @@ let frame=null;
 const cover=$('cd-lounge-cover'),bar=$('cd-lounge-bar'),stage=$('cd-lounge-stage');
 function close(){if(frame)frame.remove();frame=null;cover.hidden=false;bar.hidden=true;window.cdRuntime.release('lounge')}
 window.cdRuntime.register('lounge',close);
-$('cd-lounge-start').addEventListener('click',async()=>{if(frame||!await window.cdRuntime.claim('lounge'))return;if(frame)return;frame=document.createElement('iframe');frame.src='lounge/index.html';frame.title='会員専用ラウンジ';frame.allow='fullscreen; autoplay';frame.allowFullscreen=true;stage.append(frame);cover.hidden=true;bar.hidden=false});
+$('cd-lounge-start').addEventListener('click',async()=>{if(frame||!await window.cdRuntime.claim('lounge'))return;if(frame)return;frame=document.createElement('iframe');frame.src='lounge/index.html?v=6207f67ef981';frame.title='会員専用ラウンジ';frame.allow='fullscreen; autoplay';frame.allowFullscreen=true;stage.append(frame);cover.hidden=true;bar.hidden=false});
 $('cd-lounge-stop').addEventListener('click',async()=>{if(busy||!frame)return;busy=true;try{if(await ask(false)){close();$('cd-lounge-start').focus({preventScroll:true})}}finally{busy=false}});
 })();

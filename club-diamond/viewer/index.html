@@ -12,8 +12,8 @@ html, body, #canvas {
 }
 
 body {
-	color: white;
-	background-color: black;
+	color: #EBD2A2;
+	background-color: #1C251F;
 	overflow: hidden;
 	touch-action: none;
 }
@@ -38,7 +38,7 @@ body {
 }
 
 #status {
-	background-color: #242424;
+	background-color: #1C251F;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -77,10 +77,10 @@ body {
 }
 
 #status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
+	background-color: #1C251F;
+	border-radius: 0;
+	border: 1px solid #EBD2A2;
+	color: #EBD2A2;
 	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
 	line-height: 1.3;
 	margin: 0 2rem;
@@ -89,7 +89,8 @@ body {
 	text-align: center;
 	z-index: 1;
 }
-		</style>
+		#status-splash{display:none}#status::before{content:'◇';color:#EBD2A2;font-size:42px;position:absolute;top:25%}#status::after{content:'CLUB DIAMOND';color:#EBD2A2;font:400 clamp(15px,3vw,24px) 'Poiret One',sans-serif;letter-spacing:.18em;position:absolute;top:47%}#status:has(#status-notice[style*="block"])::before,#status:has(#status-notice[style*="block"])::after{display:none}#status-progress{accent-color:#EBD2A2;height:5px;border:0;bottom:25%}#status-progress::-webkit-progress-bar{background:#45684B}#status-progress::-webkit-progress-value{background:#EBD2A2}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Noto+Serif+JP&display=swap">
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
