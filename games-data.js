@@ -179,6 +179,22 @@
       flavors: ['pixel'],
       links: [{ provider: 'unityroom', href: 'https://unityroom.com/games/stand-up', label: 'unityroom ↗', platforms: [] }],
       releaseDate: '2026-12-02', displayOrder: 22
+    },
+    {
+      id: 'pick-my-tie', title: '君が選んで。', image: 'images/pick-my-tie.png', imageAlt: '君が選んで。',
+      description: { ja: 'お姉さんのネクタイを選びたかったから作りました。全12種類のネクタイから、似合う一本を選んであげてください。正解はありません。全部似合うので。', en: 'I made this because I wanted to pick her tie. Choose one of 12 ties that suits her. There is no right answer. They all look good on her.' },
+      flavors: ['pixel-illustration'],
+      links: [
+        { provider: 'unityroom', href: 'https://unityroom.com/games/pick-my-tie', label: 'unityroom ↗', platforms: [] },
+        { provider: 'itch.io', href: 'https://nulllatte.itch.io/pick-my-tie', label: 'itch.io ↗', platforms: [] }
+      ], releaseDate: '2026-12-04', displayOrder: 23
+    },
+    {
+      id: 'galactic-press', title: '銀河会見を乗り切れ！', image: 'images/galactic-press.webp', imageAlt: '銀河会見を乗り切れ！',
+      description: { ja: 'あなたは、地球の代表に選ばれました。頼れる通訳者、シルヴァン・ダルジャンを伴い、銀河会見に臨みましょう！ 果たして、無事にすべての会見を乗り切ることができるでしょうか？', en: 'You have been chosen to represent Earth. With your trusted interpreter, Sylvain d’Argent, face the galactic press! Can you make it through every press conference?' },
+      flavors: ['digital-illustration'],
+      links: [{ provider: 'unityroom', href: 'https://unityroom.com/games/galactic-press', label: 'unityroom ↗', platforms: [] }],
+      releaseDate: '2026-12-10', displayOrder: 24
     }
   ];
 
