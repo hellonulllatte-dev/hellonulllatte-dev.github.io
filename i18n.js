@@ -249,6 +249,39 @@
     ,['自己紹介', 'About'], ['Tools', 'Tools'], ['制作ツール', 'Tools'], ['Find me at', 'Find me at'], ['リンク', 'Find me at']
   ]);
 
+  // Streaming and fan-creation policy (GAMES): scoped to avoid changing other pages.
+  const guidelinesEnglish = new Map([
+    ["実況・配信・二次創作について", "Streaming, video and fan creation guidelines"],
+    ["実況・配信・ファンアート大歓迎！ ガイドラインはこちら", "Streaming, gameplay videos and fan art are welcome! Read the guidelines here."],
+    ["NULLLATTEのゲームは、", "For NULLLATTE games, "],
+    ["実況・ライブ配信・動画投稿・ファンアートを大歓迎しています！", "gameplay commentary, live streams, video uploads and fan art are all very welcome!"],
+    ["事前の連絡や許可申請は不要です。お気軽にお楽しみください！", "You do not need to contact me or request permission in advance. Please enjoy the games!"],
+    ["実況・動画投稿について", "Streaming and video uploads"],
+    ["実況・配信：", "Gameplay videos and streaming: "],
+    ["全編の実況、ライブ配信、動画投稿、切り抜き、レビューなどOKです。事務所所属の配信者さんも歓迎します。", "Full playthroughs with commentary, live streams, video uploads, clips, reviews and similar content are welcome. Creators affiliated with agencies are welcome, too."],
+    ["収益化：", "Monetization: "],
+    ["YouTubeやTwitchなど、配信サービスの公式機能による広告収益・投げ銭・メンバーシップ等もOKです。", "Revenue from official platform features, such as ads, tips and memberships on YouTube and Twitch, is permitted."],
+    ["ネタバレ：", "Spoilers: "],
+    ["エンディングや隠し要素まで公開していただいて構いません。重大なネタバレがある場合は、タイトルやサムネイルなどでご配慮いただけるとうれしいです。", "You may show endings and hidden content. If your content contains major spoilers, I would appreciate your consideration when choosing titles and thumbnails."],
+    ["サムネイル：", "Thumbnails: "],
+    ["ゲームのスクリーンショットや、公式配布のMEDIA KIT素材をご自由にお使いいただけます。", "Feel free to use game screenshots and assets from the official media kit."],
+    ["クレジット：", "Credits: "],
+    ["動画・配信の概要欄などに、ゲームタイトル・作者名（NULLLATTE）・ゲームページのURLを記載してください。", "Please include the game title, creator name (NULLLATTE) and a link to the game page in your video or stream description, or an equivalent location."],
+    ["実況・配信のお知らせ：", "Sharing your streams and videos: "],
+    ["をつけたり、直接教えていただけるとうれしいです！ 喜んで見に行きます。もちろんお知らせは必須ではありません。", "is a great way to let me know, or feel free to tell me directly! I would love to watch. Of course, notifying me is entirely optional."],
+    ["ファンアートについて", "Fan art"],
+    ["大歓迎です！ 個人で楽しむ範囲でご自由にお願いします。SNSへの投稿も歓迎です。", "Fan art is very welcome! Feel free to create it for personal enjoyment. Sharing it on social media is welcome, too."],
+    ["（", "("],
+    ["をつけていただけると、エゴサしに行けるのでうれしいです！）", "makes it easier for me to find your creations, and I would love to see them!)"],
+    ["ご注意・お願い", "Important notes and requests"],
+    ["ゲーム本体や画像・音楽などの無断再配布・販売、公式を装う行為、第三者の権利を侵害する利用はご遠慮ください。別途利用条件を設けている配布素材は、その条件に従ってください。", "Please do not redistribute or sell the games, images, music or other assets without permission, impersonate an official source, or use the material in ways that infringe third-party rights. For downloadable assets with separate terms of use, please follow those terms."],
+    ["企業案件・広告への使用や、ファンアートの商用利用については事前にご相談ください。", "Please contact me in advance regarding corporate-sponsored projects, advertising uses or commercial use of fan art."],
+    ["ゲーム内の楽曲や第三者制作素材には、それぞれの利用条件が適用される場合があります。配信サービスによる著作権の自動検出・申し立てが発生しないことを保証するものではありません。", "In-game music and third-party assets may be subject to their own terms of use. I cannot guarantee that streaming platforms will not automatically detect copyrighted material or issue copyright claims."],
+    ["各ゲームの公開ページに個別の条件がある場合は、そちらもご確認ください。", "Please also check for any game-specific terms on each game’s page."],
+    ["本ガイドラインに反する利用については、修正・公開停止などをお願いする場合があります。", "For uses that violate these guidelines, I may request changes or removal of the content."],
+    ["楽しんでいただけたら、それが何よりうれしいです！", "More than anything, I hope you enjoy the games!"],
+  ]);
+
   const reverse = new Map([...translations].map(([ja, en]) => [en, ja]));
   const originals = new WeakMap();
   const attrOriginals = new WeakMap();
@@ -282,7 +315,9 @@
       (parent.closest('h1, h2, h3, h4') && fixedEnglish.has(normalize(source)))
     );
     const fixed = isFixedLabel ? fixedEnglish.get(normalize(source)) : null;
-    const value = fixed || translated(source, language);
+    const guidelinesValue = language === "en" && parent.closest("#streaming-policy")
+      ? guidelinesEnglish.get(normalize(source)) : undefined;
+    const value = fixed || guidelinesValue || translated(source, language);
     node.nodeValue = `${leading}${value}${trailing}`;
   }
 
