@@ -149,3 +149,40 @@ html.cd-guidance-open { overflow: hidden; }
   .cd-guidance-hint { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .cd-guidance-dialog[open] { animation: none; } }
+
+
+/* Progressive guidance. Keep all styling inside the existing public modal. */
+.cd-guidance-dialog .cd-guidance-step-toggle {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 20px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 13px 0 0;
+  padding: 8px 10px;
+  border: 1px solid #a37370;
+  border-radius: 0;
+  background: transparent;
+  color: #ded0c7;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.cd-guidance-dialog .cd-guidance-step-toggle:hover,
+.cd-guidance-dialog .cd-guidance-step-toggle[aria-expanded="true"] {
+  background: #6b5258;
+}
+.cd-guidance-dialog .cd-guidance-step-indicator {
+  text-align:center;
+  color: #cca795;
+  font-size: 18px;
+}
+.cd-guidance-dialog .cd-guidance-step { padding-top: 12px; }
+.cd-guidance-dialog .cd-guidance-step[hidden] { display: none !important; }
+@media (max-width: 500px) {
+  .cd-guidance-dialog .cd-guidance-step-toggle { padding: 8px; }
+}
