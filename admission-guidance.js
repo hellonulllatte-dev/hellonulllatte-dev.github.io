@@ -70,10 +70,12 @@
               "お客様として過ごすだけが、当倶楽部の楽しみ方ではございません。スタッフの仕事を体験してみてはいかがでしょう。"
             ],
             [
-              "メニューボードの裏側をご覧ください。白いチョークを使うことで、スタッフとお客様の役割を変更できます。"
+              "メニューボードの裏側をご覧ください。白いチョークを使うことで、スタッフとお客様の役割を変更できます。",
+              "なお、こちらの仕掛けに必要な道具は、右側のレリーフに関わる謎を進めることで見つかります。"
             ],
             [
-              "異なる役割を体験し、トレーとクロスを手に入れてください。磨き上げたトレーを、照明のあるサイドテーブルに置いてみましょう。"
+              "異なる役割を体験し、トレーとクロスを手に入れてください。磨き上げたトレーを、照明のあるサイドテーブルに置いてみましょう。",
+              "白いチョークは、最初から白い状態で置かれているものではございません。"
             ]
           ]
         }
@@ -141,10 +143,12 @@
               "Being a guest is not the only way to enjoy our Club. Why not try your hand at our staff’s duties?"
             ],
             [
-              "Take a look at the back of the menu board. Using the white chalk, you can change the roles of staff and guests."
+              "Take a look at the back of the menu board. Using the white chalk, you can change the roles of staff and guests.",
+              "Please note that the tool required for this mechanism can be found by making progress on the puzzle associated with the relief on the right."
             ],
             [
-              "Experience different roles to obtain a tray and a cloth. Try placing the polished tray on the illuminated side table."
+              "Experience different roles to obtain a tray and a cloth. Try placing the polished tray on the illuminated side table.",
+              "The white chalk is not initially found in its white state."
             ]
           ]
         }
