@@ -208,8 +208,8 @@
       ], releaseDate: '2026-12-20', displayOrder: 25
     }
     ,{
-      id: 'oneesan-study', title: '脱出しなくてもいいですか？　憧れのお姉さん。', titleEn: 'Do I Have to Escape?', image: 'images/oneesan-study.webp', imageAlt: '脱出しなくてもいいですか？　憧れのお姉さん。',
-      description: { ja: '初めて招かれた書斎。密室に二人。…脱出する必要、あるか？！ お姉さんが私のために用意してくれた、手作りの脱出ゲーム。謎を解くもよし。お姉さんと過ごすもよし。帰るかどうかは、あなた次第。', en: 'A woman you admire. Your first visit to her private study. A locked door. Just the two of you. ...Why would you want to escape?' },
+      id: 'oneesan-study', title: '脱出しなくてもいいですか？', titleEn: 'Do I Have to Escape?', image: 'images/oneesan-study.webp', imageAlt: '脱出しなくてもいいですか？',
+      description: { ja: '憧れのお姉さん。初めて招かれた書斎。密室に二人。…脱出する必要、ある？！ ', en: 'A woman you admire. Your first visit to her private study. A locked door. Just the two of you. ...Why would you want to escape?' },
       flavors: ['pixel'],
       links: [
         { provider: 'unityroom', href: 'https://unityroom.com/games/oneesan-study', label: 'unityroom ↗', platforms: [] },
