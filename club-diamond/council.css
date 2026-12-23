@@ -91,3 +91,10 @@
 }
 #council .cd-minutes-link:hover{text-decoration-thickness:2px}
 #council .cd-minutes-body .cd-minutes-signature{text-align:right;margin:12px 0 0;font-size:12px}
+
+/* A quiet notice above the Council agenda. */
+#council .cd-council-notice{box-sizing:border-box;max-width:850px;margin:0 auto 22px;padding:16px clamp(14px,3vw,26px);border-top:1px solid #EBD2A2;border-bottom:1px solid #EBD2A2;text-align:left;color:#EBD2A2}
+#council .cd-notice-label{font-size:10px;letter-spacing:.14em;margin-bottom:8px}
+#council .cd-council-notice h3{font-size:16px;margin:0 0 10px}
+#council .cd-council-notice p{font-size:13px;line-height:1.8;margin:4px 0;text-align:left}
+#council .cd-council-notice .cd-notice-signature{text-align:right;font-size:12px;margin-top:12px}

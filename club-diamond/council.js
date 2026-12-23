@@ -14,6 +14,14 @@
   const hintChoices=['none','subtle','progressive','detailed'];
   const strings = {
     ja: {
+      noticeTitle:"新たな遊戯のご提案について",
+      noticeIntro:"会員の皆様より、ラウンジでの新たな遊戯をご提案いただいております。",
+      noticeThanks:"遊び心にあふれたご提案を、誠にありがとうございます。",
+      noticePlan:"今後の遊戯の拡充につきましては、会員評議会での投票状況を参考に、実現に向けた検討を進めてまいります。",
+      noticeVote:"皆様の一票が、当倶楽部の未来を形作ります。",
+      noticeClose:"引き続き、優雅なひとときをお過ごしください。",
+      noticeSign:"— CLUB DIAMOND 管理人",
+
       tabLabel:'評議会の閲覧項目', agendaTab:'審議中の議案', minutesTab:'議事録',
       record001Title:'入会希望者への手引き', record001Status:'◇ 反映済み',
       record001Body:'会員様からのご意見を受け、入会希望者への手引きを公開いたしました。解答そのものではなく、最小限の助言をご用意しております。',
@@ -46,6 +54,14 @@
       own:'あなたの提案', selected:'投票済み', votes:n=>`${n}票`
     },
     en: {
+      noticeTitle:"Regarding Proposals for New Games",
+      noticeIntro:"Members have kindly submitted proposals for new games in the Lounge.",
+      noticeThanks:"We sincerely thank you for your imaginative suggestions.",
+      noticePlan:"As we consider expanding our selection of games, we shall take the Council’s votes into account when exploring their implementation.",
+      noticeVote:"Every vote helps shape the future of our Club.",
+      noticeClose:"May you continue to enjoy your time with us.",
+      noticeSign:"— CLUB DIAMOND Management",
+
       tabLabel:'Council sections', agendaTab:'AGENDA', minutesTab:'MINUTES',
       record001Title:'Guidance for the Admission Examination', record001Status:'◇ IMPLEMENTED',
       record001Body:'In response to feedback from our members, we have published a guide to the admission examination. It offers subtle clues rather than the solutions themselves.',
