@@ -195,12 +195,14 @@
     }
 
     grid.append(card);
-    return { element: card, description, noteUI, game };
+    return { element: card, title, image, description, noteUI, game };
   });
 
   function updateLanguage(lang = readLanguage()) {
     const key = lang === 'en' ? 'en' : 'ja';
-    cards.forEach(({description, noteUI, game}) => {
+    cards.forEach(({title, image, description, noteUI, game}) => {
+      title.textContent = key === 'en' ? (game.titleEn || game.title) : game.title;
+      image.alt = key === 'en' ? (game.titleEn || game.imageAlt) : game.imageAlt;
       description.textContent = game.description?.[key] || game.description?.ja || '';
       noteUI?.refresh();
     });
