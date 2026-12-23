@@ -216,6 +216,15 @@
         { provider: 'itch.io', href: 'https://nulllatte.itch.io/do-i-have-to-escape', label: 'itch.io ↗', platforms: [] }
       ], releaseDate: '2026-12-23', displayOrder: 26
     }
+    ,{
+      id: 'dead-end-diner', title: 'DEAD END DINER', image: 'images/dead-end-diner.webp', imageAlt: 'DEAD END DINER',
+      description: { ja: 'あなたのお仕事は用心棒。当店の評価を、五つ星に保ってください。', en: "The manager is obsessed with maintaining a perfect five-star rating. You've been hired as the bouncer. Your job is simple: keep our rating at five stars." },
+      flavors: ['pixel'],
+      links: [
+        { provider: 'unityroom', href: 'https://unityroom.com/games/dead-end-diner', label: 'unityroom ↗', platforms: [] },
+        { provider: 'itch.io', href: 'https://nulllatte.itch.io/dead-end-diner', label: 'itch.io ↗', platforms: [] }
+      ], releaseDate: '2026-12-24', displayOrder: 27
+    }
   ];
 
   window.NULLLATTE_GAMES = Object.freeze(games.map(game => Object.freeze(game)));
